@@ -2,48 +2,14 @@
 
 A complete guide from fundamentals to advanced topics, with explanations, examples, and interview Q&A.
 
----
 
-## Table of Contents
+## Power BI Fundamentals
 
-1. [How to Use This Guide](#1-how-to-use-this-guide)
-2. [Power BI Fundamentals](#2-power-bi-fundamentals)
-3. [Data Connectivity Modes](#3-data-connectivity-modes)
-4. [Power Query and M Language](#4-power-query-and-m-language)
-5. [Data Modeling](#5-data-modeling)
-6. [DAX (Data Analysis Expressions)](#6-dax-data-analysis-expressions)
-7. [Visualization and Report Design](#7-visualization-and-report-design)
-8. [Power BI Service](#8-power-bi-service)
-9. [Security: RLS and OLS](#9-security-rls-and-ols)
-10. [Performance Optimization](#10-performance-optimization)
-11. [Advanced Topics](#11-advanced-topics)
-12. [Scenario-Based Questions](#12-scenario-based-questions)
-13. [DAX Practice Challenges](#13-dax-practice-challenges)
-14. [Behavioral and Project Questions](#14-behavioral-and-project-questions)
-15. [Quick Cheat Sheet](#15-quick-cheat-sheet)
-16. [Study Plan and Final Tips](#16-study-plan-and-final-tips)
-
----
-
-## 1. How to Use This Guide
-
-| Experience Level | Focus On |
-|---|---|
-| **Fresher (0-1 yr)** | Sections 2, 3, 4, 5, 6 (basics), 7 |
-| **Mid-level (2-4 yrs)** | Sections 5, 6, 8, 9, 10, 12, 13 |
-| **Senior (5+ yrs)** | Sections 9, 10, 11, 12, 14 (architecture, governance, performance) |
-
-**Tip:** For every answer, follow this pattern: **Definition -> Why it matters -> Example -> Trade-off.** Interviewers love real examples more than textbook definitions.
-
----
-
-## 2. Power BI Fundamentals
-
-### 2.1 What is Power BI?
+### What is Power BI?
 
 Power BI is Microsoft's business analytics platform that lets you **connect to data, transform it, model it, visualize it, and share insights**. It is now part of the broader **Microsoft Fabric** ecosystem.
 
-### 2.2 Main Components
+### Main Components
 
 | Component | Purpose |
 |---|---|
@@ -54,13 +20,13 @@ Power BI is Microsoft's business analytics platform that lets you **connect to d
 | **Power BI Report Builder** | Tool for pixel-perfect paginated reports (.rdl) |
 | **On-premises Data Gateway** | Bridge between cloud service and on-prem data sources |
 
-### 2.3 Typical Workflow
+### Typical Workflow
 
 ```
 Get Data -> Transform (Power Query) -> Model (relationships, DAX) -> Visualize -> Publish -> Share/Refresh
 ```
 
-### 2.4 Report vs Dashboard vs Dataset (Semantic Model)
+###  Report vs Dashboard vs Dataset (Semantic Model)
 
 | Item | Description |
 |---|---|
@@ -87,9 +53,9 @@ Get Data -> Transform (Power Query) -> Model (relationships, DAX) -> Visualize -
 
 ---
 
-## 3. Data Connectivity Modes
+## Data Connectivity Modes
 
-### 3.1 The Modes
+### The Modes
 
 | Mode | How it Works | Pros | Cons |
 |---|---|---|---|
@@ -122,13 +88,13 @@ A sales report with 5 years of history uses **Import** for the dimensions and hi
 
 ---
 
-## 4. Power Query and M Language
+## Power Query and M Language
 
-### 4.1 What is Power Query?
+### What is Power Query?
 
 Power Query is the ETL layer in Power BI. Each step is recorded as an **Applied Step** and written in **M language**. It is where you clean, shape, combine, and prepare data **before** loading it.
 
-### 4.2 Common Transformations
+### Common Transformations
 
 - Remove duplicates / blank rows
 - Change data types
@@ -140,7 +106,7 @@ Power Query is the ETL layer in Power BI. Each step is recorded as an **Applied 
 - Fill down / up
 - Replace values / errors
 
-### 4.3 Merge vs Append
+### Merge vs Append
 
 | | Merge | Append |
 |---|---|---|
@@ -150,7 +116,7 @@ Power Query is the ETL layer in Power BI. Each step is recorded as an **Applied 
 
 **Join kinds in Merge:** Left Outer, Right Outer, Full Outer, Inner, Left Anti, Right Anti.
 
-### 4.4 Pivot vs Unpivot
+### Pivot vs Unpivot
 
 **Unpivot** turns columns into rows - essential for modeling. Example:
 
@@ -166,7 +132,7 @@ After **Unpivot Columns** (Jan, Feb, Mar):
 | A | Feb | 120 |
 | A | Mar | 90 |
 
-### 4.5 M Language Examples
+### M Language Examples
 
 **Add a conditional column**
 ```m
@@ -197,7 +163,7 @@ in
 = Table.SelectRows(Source, each [Region] = Region)
 ```
 
-### 4.6 Query Folding
+### Query Folding
 
 **Query folding** means Power Query translates your steps into a single native query (e.g., SQL) executed at the source instead of in the Power BI engine. It is crucial for performance on large data.
 
@@ -206,7 +172,7 @@ in
 - Check: right-click a step -> **View Native Query** (if greyed out, folding is broken at/before that step).
 - Best practice: put foldable steps (filter, remove columns) **first**.
 
-### 4.7 Reference vs Duplicate
+### Reference vs Duplicate
 
 | | Reference | Duplicate |
 |---|---|---|
@@ -244,9 +210,9 @@ in
 
 ---
 
-## 5. Data Modeling
+## Data Modeling
 
-### 5.1 Star Schema (Best Practice)
+### Star Schema (Best Practice)
 
 A **star schema** has one central **Fact table** (transactions, numeric measures) surrounded by **Dimension tables** (descriptive attributes).
 
@@ -265,7 +231,7 @@ DimProduct -- FactSales -- DimCustomer
 
 **Snowflake schema** normalizes dimensions further (e.g., Product -> Subcategory -> Category). Avoid in Power BI unless needed; flatten dimensions in Power Query.
 
-### 5.2 Relationships
+### Relationships
 
 | Property | Options |
 |---|---|
@@ -277,7 +243,7 @@ DimProduct -- FactSales -- DimCustomer
 - **Bi-directional** filtering can cause ambiguity, performance issues, and unexpected results. Use sparingly.
 - **Many-to-many**: use a **bridge table** where possible rather than direct many-to-many relationships.
 
-### 5.3 Role-Playing Dimensions
+### Role-Playing Dimensions
 
 A fact table often has multiple dates (OrderDate, ShipDate, DeliveryDate) all pointing to one Date table. Only one relationship can be active; use **inactive relationships** and activate with `USERELATIONSHIP` in DAX:
 
@@ -286,7 +252,7 @@ Sales by Ship Date =
 CALCULATE ( [Total Sales], USERELATIONSHIP ( FactSales[ShipDate], DimDate[Date] ) )
 ```
 
-### 5.4 Calculated Column vs Measure
+### Calculated Column vs Measure
 
 | | Calculated Column | Measure |
 |---|---|---|
@@ -297,7 +263,7 @@ CALCULATE ( [Total Sales], USERELATIONSHIP ( FactSales[ShipDate], DimDate[Date] 
 
 **Rule of thumb:** If it aggregates, make it a **measure**. If you need it as a filter/axis/category, make it a **column** (ideally in Power Query or source).
 
-### 5.5 Date Table
+### Date Table
 
 Create a dedicated Date table, contiguous, covering all dates in your data, and **Mark as Date Table**. Required for time intelligence functions.
 
@@ -313,7 +279,7 @@ ADDCOLUMNS (
 )
 ```
 
-### 5.6 Other Modeling Concepts
+### Other Modeling Concepts
 
 - **Hide** foreign keys and technical columns from report view.
 - **Sort by column** (e.g., sort Month name by Month number).
@@ -353,9 +319,9 @@ ADDCOLUMNS (
 
 ---
 
-## 6. DAX (Data Analysis Expressions)
+## DAX (Data Analysis Expressions)
 
-### 6.1 Core Concepts
+### Core Concepts
 
 DAX is the formula language for calculated columns, measures, and calculated tables. Two concepts are fundamental:
 
@@ -364,7 +330,7 @@ DAX is the formula language for calculated columns, measures, and calculated tab
 
 **Context transition:** `CALCULATE` converts the current row context into an equivalent filter context.
 
-### 6.2 Basic Aggregations
+###  Basic Aggregations
 
 ```DAX
 Total Sales = SUM ( FactSales[SalesAmount] )
@@ -375,7 +341,7 @@ Row Count = COUNTROWS ( FactSales )
 
 > Prefer `DIVIDE()` over `/` - it safely handles divide-by-zero.
 
-### 6.3 Aggregator vs Iterator (SUM vs SUMX)
+### Aggregator vs Iterator (SUM vs SUMX)
 
 ```DAX
 -- Aggregator (single column)
@@ -387,7 +353,7 @@ Total Revenue = SUMX ( FactSales, FactSales[Quantity] * FactSales[UnitPrice] )
 
 Use `SUMX` when the calculation needs multiple columns per row.
 
-### 6.4 CALCULATE - The Most Important Function
+### CALCULATE - The Most Important Function
 
 `CALCULATE ( <expression>, <filter1>, <filter2>, ... )` evaluates an expression in a **modified filter context**.
 
@@ -404,7 +370,7 @@ CALCULATE (
 
 Filters on different columns combine with **AND**. Boolean filter arguments are shorthand for `FILTER(ALL(column), condition)`.
 
-### 6.5 FILTER, ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS
+### FILTER, ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS
 
 | Function | Effect |
 |---|---|
@@ -427,7 +393,7 @@ DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( DimProduct ) 
 DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( DimProduct ) ) )
 ```
 
-### 6.6 Variables (VAR / RETURN)
+### Variables (VAR / RETURN)
 
 Improve readability and performance (the expression is evaluated once).
 
@@ -439,7 +405,7 @@ RETURN
     DIVIDE ( CurrentSales - PreviousSales, PreviousSales )
 ```
 
-### 6.7 Time Intelligence
+### Time Intelligence
 
 Requires a proper, marked Date table.
 
@@ -461,7 +427,7 @@ CALCULATE (
 YoY Growth % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
 ```
 
-### 6.8 Ranking and Top N
+###  Ranking and Top N
 
 ```DAX
 Product Rank =
@@ -474,7 +440,7 @@ CALCULATE (
 )
 ```
 
-### 6.9 Logical and Text Functions
+###  Logical and Text Functions
 
 ```DAX
 Category =
@@ -490,7 +456,7 @@ Full Name = DimCustomer[FirstName] & " " & DimCustomer[LastName]
 Has Sales = IF ( ISBLANK ( [Total Sales] ), "No", "Yes" )
 ```
 
-### 6.10 Relationship Functions
+### Relationship Functions
 
 - `RELATED(column)` - fetch a value from the "one" side (row context, calculated columns).
 - `RELATEDTABLE(table)` - fetch related rows from the "many" side.
@@ -498,7 +464,7 @@ Has Sales = IF ( ISBLANK ( [Total Sales] ), "No", "Yes" )
 - `TREATAS` - apply values from one table as filters on another column (virtual relationship).
 - `LOOKUPVALUE` - lookup without a relationship (use sparingly).
 
-### 6.11 Other Useful Functions
+### Other Useful Functions
 
 | Function | Use |
 |---|---|
@@ -580,9 +546,9 @@ SWITCH (
 
 ---
 
-## 7. Visualization and Report Design
+## Visualization and Report Design
 
-### 7.1 Choosing the Right Visual
+### Choosing the Right Visual
 
 | Goal | Recommended Visual |
 |---|---|
@@ -598,7 +564,7 @@ SWITCH (
 | Hierarchical breakdown | Decomposition tree |
 | Drivers analysis | Key influencers |
 
-### 7.2 Interactivity Features
+###  Interactivity Features
 
 | Feature | Description |
 |---|---|
@@ -613,7 +579,7 @@ SWITCH (
 | **Buttons & actions** | Navigation, apply/clear filters, Q&A, web links |
 | **Conditional formatting** | Color/data bars/icons based on value or rule |
 
-### 7.3 Design Best Practices
+### Design Best Practices
 
 1. Put the most important KPIs **top-left** (F or Z reading pattern).
 2. Limit to ~6-8 visuals per page; avoid clutter.
@@ -658,9 +624,9 @@ SWITCH (
 
 ---
 
-## 8. Power BI Service
+##  Power BI Service
 
-### 8.1 Workspaces
+### Workspaces
 
 A **workspace** is a collaboration space containing datasets, reports, dashboards, dataflows. Roles:
 
@@ -671,7 +637,7 @@ A **workspace** is a collaboration space containing datasets, reports, dashboard
 | **Contributor** | Create, edit, delete content; cannot manage access/publish apps |
 | **Viewer** | View and interact only |
 
-### 8.2 Sharing Options
+### Sharing Options
 
 | Option | Use |
 |---|---|
@@ -682,7 +648,7 @@ A **workspace** is a collaboration space containing datasets, reports, dashboard
 | **Embed** | Secure embed (Teams/SharePoint) or Embed for customers/your organization |
 | **Export / Subscribe** | PDF/PPT/CSV export; email subscriptions |
 
-### 8.3 Data Refresh
+### Data Refresh
 
 - **Scheduled refresh**: up to 8 times/day on shared capacity (Pro), up to 48 on Premium/Fabric capacity.
 - **On-demand refresh**: manual.
@@ -690,17 +656,17 @@ A **workspace** is a collaboration space containing datasets, reports, dashboard
 - **Automatic page refresh**: for DirectQuery reports on a timer.
 - Credentials and gateway mapping are configured in dataset settings.
 
-### 8.4 Dataflows
+### Dataflows
 
 Reusable Power Query ETL stored in the cloud (in Dataverse/Azure Data Lake). Multiple datasets can reuse the same cleaned entities - one definition of "Customer."
 
 **Dataflow vs Dataset:** a dataflow prepares and stores **data** (ETL); a dataset/semantic model holds the **model** (relationships, measures) for reporting.
 
-### 8.5 Deployment Pipelines
+###  Deployment Pipelines
 
 Dev -> Test -> Prod lifecycle management with rules (switch data source/parameters per stage), comparison, and controlled deployment.
 
-### 8.6 Governance Features
+###  Governance Features
 
 - **Sensitivity labels** (Microsoft Purview) to classify and protect content.
 - **Endorsement**: Promoted / Certified / Master data.
@@ -736,9 +702,9 @@ Dev -> Test -> Prod lifecycle management with rules (switch data source/paramete
 
 ---
 
-## 9. Security: RLS and OLS
+## Security: RLS and OLS
 
-### 9.1 Row-Level Security (RLS)
+###  Row-Level Security (RLS)
 
 RLS restricts **which rows** a user can see by applying DAX filter expressions on roles.
 
@@ -766,11 +732,11 @@ For hierarchical/many-to-many access, use a **security mapping table** (UserEmai
 - Workspace Admin/Member/Contributor roles **bypass RLS** (they have edit rights); only Viewers (and app/shared consumers) are filtered.
 - RLS works with Import and DirectQuery (with Live Connection, define RLS in the source model).
 
-### 9.2 Object-Level Security (OLS)
+###  Object-Level Security (OLS)
 
 Hides entire **tables or columns** (and their measures' visibility depends) from certain roles. Configured with Tabular Editor or XMLA, not the Desktop UI by default.
 
-### 9.3 Interview Questions
+### Interview Questions
 
 **Q64. What is RLS and how do you implement it?**
 **A:** RLS restricts data access by row using DAX filters inside roles. Define roles and filters in Desktop, publish, then add members to the role in the Service.
@@ -792,16 +758,16 @@ Hides entire **tables or columns** (and their measures' visibility depends) from
 
 ---
 
-## 10. Performance Optimization
+##  Performance Optimization
 
-### 10.1 Where Performance Problems Come From
+###  Where Performance Problems Come From
 
 1. Data model (too large, poor design)
 2. DAX (inefficient measures)
 3. Visuals/report design (too many visuals, high-cardinality fields)
 4. Source/refresh (DirectQuery latency, no folding)
 
-### 10.2 Model Optimization Checklist
+### Model Optimization Checklist
 
 - Use a **star schema**; avoid snowflaking and wide flat tables.
 - **Remove unused columns and tables**; reduce rows via filtering.
@@ -813,7 +779,7 @@ Hides entire **tables or columns** (and their measures' visibility depends) from
 - Use **aggregation tables** for huge fact tables.
 - Use **incremental refresh** for large tables.
 
-### 10.3 DAX Optimization Tips
+###  DAX Optimization Tips
 
 - Use `VAR` to avoid repeated calculations.
 - Use `DIVIDE` instead of `IF` + division.
@@ -822,14 +788,14 @@ Hides entire **tables or columns** (and their measures' visibility depends) from
 - Use `SELECTEDVALUE` and `HASONEVALUE` instead of complex `COUNTROWS(VALUES())` patterns.
 - Prefer `COUNTROWS` over `COUNT` on a column when counting rows.
 
-### 10.4 Report Design Tips
+###  Report Design Tips
 
 - Fewer visuals per page; avoid very large tables/matrices.
 - Limit slicers (especially high-cardinality dropdowns), use *Apply* buttons ("Add a button to apply all slicers" setting).
 - Use bookmarks/drill-through pages instead of putting everything on one page.
 - Disable unneeded cross-visual interactions.
 
-### 10.5 Tools
+###  Tools
 
 | Tool | Purpose |
 |---|---|
@@ -859,31 +825,31 @@ Hides entire **tables or columns** (and their measures' visibility depends) from
 
 ---
 
-## 11. Advanced Topics
+## Advanced Topics
 
-### 11.1 Incremental Refresh Setup (Summary)
+### Incremental Refresh Setup (Summary)
 
 1. Create `RangeStart` and `RangeEnd` parameters (Date/Time).
 2. Filter the fact table date column: `>= RangeStart` and `< RangeEnd`.
 3. Right-click table -> Incremental refresh -> set archive and refresh windows.
 4. Publish and refresh in the Service (first refresh builds partitions).
 
-### 11.2 Composite Models and Aggregations
+###  Composite Models and Aggregations
 
 Combine Import aggregation tables with DirectQuery detail tables; set aggregation mappings (Group By, Sum, Count, etc.) so queries hit the cached aggregation where possible.
 
-### 11.3 Microsoft Fabric Integration
+###  Microsoft Fabric Integration
 
 - **OneLake** - unified data lake.
 - **Direct Lake** mode - semantic model reads Delta tables directly from OneLake.
 - **Lakehouse / Warehouse** as sources, **Dataflows Gen2**, **Notebooks**, **Pipelines**.
 - **Copilot in Power BI** - natural language report building and DAX help (availability depends on license/capacity).
 
-### 11.4 XMLA Endpoint and Tools
+### XMLA Endpoint and Tools
 
 Premium/Fabric capacity workspaces expose an XMLA endpoint to manage models with SSMS, Tabular Editor, and ALM Toolkit (advanced deployment, partitions, scripted refresh).
 
-### 11.5 Row-Level Calculations vs Calculation Groups vs Field Parameters
+### Row-Level Calculations vs Calculation Groups vs Field Parameters
 
 | Feature | Use |
 |---|---|
@@ -891,11 +857,11 @@ Premium/Fabric capacity workspaces expose an XMLA endpoint to manage models with
 | **Field parameters** | Let users pick which fields/measures a visual shows |
 | **What-if parameters** | Numeric scenarios (e.g., discount %), creates a slicer + measure |
 
-### 11.6 Paginated Reports
+### Paginated Reports
 
 Pixel-perfect, print-ready (invoices, statements) reports built with Report Builder (.rdl), good for large tabular output and exports; use when exact layout/pagination matters.
 
-### 11.7 Embedding
+###  Embedding
 
 - **Embed for your organization** (user owns data): users sign in with their own Power BI identity.
 - **Embed for your customers** (app owns data): service principal/master account; external users do not need licenses (capacity needed).
@@ -924,256 +890,3 @@ Adjusted Sales = [Total Sales] * ( 1 + 'Discount Parameter'[Discount Parameter V
 **A:** Use certified shared semantic models, separate dev/test/prod with deployment pipelines, naming standards, sensitivity labels, RLS, workspace role discipline, apps for distribution, lineage and usage monitoring, and Git-based version control.
 
 ---
-
-## 12. Scenario-Based Questions
-
-**S1. Sales is double-counted when you add a Product visual. What could be wrong?**
-**A:** Likely a many-to-many or incorrect relationship/grain issue, duplicate keys in a dimension, or a fan-out from joining at different grains. Check relationship cardinality, ensure dimension keys are unique, validate the fact grain, and verify there is no bi-directional filter causing duplication.
-
-**S2. A report that was fast last month is now slow. What changed?**
-**A:** Data volume growth, new visuals/slicers, new measures, increased source load (DirectQuery), or refresh/gateway resource constraints. Compare Performance Analyzer results, check dataset size and recent changes, and review capacity metrics.
-
-**S3. Business wants one version of "Revenue" across 20 reports.**
-**A:** Build a single certified shared semantic model with governed measures; reports use Live Connection (or composite models) to it. Document definitions, endorse/certify the dataset, and restrict editing to the data team.
-
-**S4. Users should only see their own region's data, and managers see multiple regions.**
-**A:** Dynamic RLS with a security mapping table (UserEmail, Region), related to the Region dimension; filter on `USERPRINCIPALNAME()`. Managers get multiple rows in the mapping table.
-
-**S5. Your data source is 500 million rows. What is your approach?**
-**A:** Evaluate DirectQuery or composite with aggregations; or Import with incremental refresh and pre-aggregated tables; reduce columns/grain; leverage Fabric/Direct Lake or a warehouse with proper indexing; push transformations to source for query folding.
-
-**S6. The Date table breaks time intelligence (YTD returns wrong values).**
-**A:** Check that the Date table is contiguous with no gaps, covers full years, has unique dates, is marked as a Date table, and that the relationship uses the date column (not datetime with time portions) from the fact table.
-
-**S7. You need to show both Order Date and Ship Date analysis from one Date table.**
-**A:** Keep one active relationship (Order Date), and create inactive for Ship Date; write measures with `USERELATIONSHIP`. Alternatively duplicate the Date table (role-playing copies) for easier slicing.
-
-**S8. Executives want a number that updates every few minutes.**
-**A:** DirectQuery or Direct Lake (Fabric) with automatic page refresh, or streaming datasets/real-time hub for events; ensure the source can handle the query load and manage cost/capacity.
-
-**S9. Refresh fails after a source team renamed a column.**
-**A:** The Power Query step referencing the old column breaks. Update the step to the new name, or make M resilient (`Table.RenameColumns(..., MissingField.Ignore)`), and coordinate schema change management with the source team; consider using a view as a stable contract.
-
-**S10. How do you migrate an Excel-based reporting process into Power BI?**
-**A:** Document existing logic and KPIs, connect to the original sources (not the Excel outputs), rebuild transformations in Power Query/source, design a star schema, recreate calculations as DAX measures, validate against Excel numbers with stakeholders, then publish with scheduled refresh, RLS, and training.
-
----
-
-## 13. DAX Practice Challenges
-
-Try writing these yourself before reading the answers.
-
-**C1. Total Sales and Profit Margin %**
-```DAX
-Total Sales = SUM ( FactSales[SalesAmount] )
-Total Cost  = SUM ( FactSales[TotalCost] )
-Profit      = [Total Sales] - [Total Cost]
-Profit Margin % = DIVIDE ( [Profit], [Total Sales] )
-```
-
-**C2. Sales for the last 30 days (relative to the latest date in data)**
-```DAX
-Sales Last 30 Days =
-VAR MaxDate = MAX ( DimDate[Date] )
-RETURN
-    CALCULATE (
-        [Total Sales],
-        DATESINPERIOD ( DimDate[Date], MaxDate, -30, DAY )
-    )
-```
-
-**C3. Running total (cumulative sales)**
-```DAX
-Running Total =
-CALCULATE (
-    [Total Sales],
-    FILTER ( ALL ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) )
-)
-```
-
-**C4. Customers who bought in both 2024 and 2025**
-```DAX
-Repeat Customers =
-VAR C2024 =
-    CALCULATETABLE ( VALUES ( FactSales[CustomerID] ), DimDate[Year] = 2024 )
-VAR C2025 =
-    CALCULATETABLE ( VALUES ( FactSales[CustomerID] ), DimDate[Year] = 2025 )
-RETURN
-    COUNTROWS ( INTERSECT ( C2024, C2025 ) )
-```
-
-**C5. Rank customers by sales within each region**
-```DAX
-Rank in Region =
-RANKX (
-    ALLEXCEPT ( DimCustomer, DimCustomer[Region] ),
-    [Total Sales], , DESC, DENSE
-)
-```
-(Place in a visual with Region and Customer.)
-
-**C6. Count of customers with no sales (a "not in" scenario)**
-```DAX
-Customers Without Sales =
-COUNTROWS (
-    FILTER ( DimCustomer, ISBLANK ( [Total Sales] ) )
-)
-```
-
-**C7. Month-over-month growth %**
-```DAX
-MoM Growth % =
-VAR Curr = [Total Sales]
-VAR Prev = CALCULATE ( [Total Sales], DATEADD ( DimDate[Date], -1, MONTH ) )
-RETURN
-    DIVIDE ( Curr - Prev, Prev )
-```
-
-**C8. Pareto: share of sales from top 20% of products**
-```DAX
-Top 20% Product Sales =
-VAR TotalProducts = DISTINCTCOUNT ( DimProduct[ProductID] )
-VAR TopN = ROUNDUP ( TotalProducts * 0.2, 0 )
-RETURN
-    CALCULATE (
-        [Total Sales],
-        TOPN ( TopN, ALL ( DimProduct[ProductID] ), [Total Sales], DESC )
-    )
-```
-
-**C9. Average sales per active month**
-```DAX
-Avg Monthly Sales =
-AVERAGEX ( VALUES ( DimDate[YearMonth] ), [Total Sales] )
-```
-
-**C10. Show a message when multiple values are selected in a slicer**
-```DAX
-Selected Region Label =
-IF ( HASONEVALUE ( DimRegion[Region] ), SELECTEDVALUE ( DimRegion[Region] ), "Multiple Regions" )
-```
-
-### SQL Crossover Questions (often asked together)
-
-- Write a SQL query for the second-highest salary (`DENSE_RANK`, subquery).
-- Difference between `INNER JOIN` and `LEFT JOIN`; what is a CTE; window functions (`ROW_NUMBER`, `RANK`, `LAG`).
-- Be ready to explain how SQL joins map to Power Query merge types and DAX relationships.
-
----
-
-## 14. Behavioral and Project Questions
-
-### 14.1 STAR Method
-
-Structure project answers with **S**ituation, **T**ask, **A**ction, **R**esult.
-
-**Example answer: "Tell me about a dashboard you built."**
-> **Situation:** The sales team relied on weekly Excel reports that took two days to compile and were often inconsistent.
-> **Task:** I was asked to build an automated sales performance dashboard.
-> **Action:** I connected to the SQL data warehouse, designed a star schema with fact sales and dimensions for date, product, customer, and region, wrote DAX measures for revenue, margin, YoY growth, and targets, implemented dynamic RLS so regional managers saw only their data, and scheduled daily refresh through a gateway.
-> **Result:** Reporting time dropped from two days to near zero, leadership gained a single source of truth, and report load time was under 3 seconds after optimization.
-
-### 14.2 Common Questions
-
-1. Walk me through your most complex Power BI project end to end.
-2. How do you gather requirements from business stakeholders?
-3. How do you validate that your numbers are correct?
-4. Describe a time your report was wrong in production. What did you do?
-5. How do you handle conflicting requirements from two stakeholders?
-6. How do you ensure a dashboard is adopted by users?
-7. How do you keep your skills up to date? (Mention monthly Power BI feature updates, Microsoft Learn, community blogs, DAX patterns.)
-
-### 14.3 Strong Answer Tips
-
-- **Validation:** reconcile totals with source system/finance reports, test edge cases (blank, zero, filters), peer review, UAT with business users.
-- **Requirements:** ask "what decision will this dashboard support?", define KPIs and their exact definitions, identify the audience and refresh frequency.
-- **Adoption:** involve users early, keep design simple, provide training/documentation, gather feedback, monitor usage metrics.
-
----
-
-## 15. Quick Cheat Sheet
-
-### 15.1 Top Concepts to Be Able to Explain in 60 Seconds
-
-- Import vs DirectQuery vs Live Connection
-- Star schema and relationship cardinality
-- Row context vs filter context, context transition
-- CALCULATE and its filter modifiers
-- Measure vs calculated column
-- Time intelligence and the Date table
-- RLS (static and dynamic)
-- Incremental refresh and gateways
-- Query folding
-- Performance Analyzer and DAX Studio workflow
-
-### 15.2 DAX Function Quick Reference
-
-| Category | Functions |
-|---|---|
-| Aggregation | SUM, AVERAGE, MIN, MAX, COUNT, COUNTROWS, DISTINCTCOUNT |
-| Iterators | SUMX, AVERAGEX, MINX, MAXX, COUNTX, RANKX |
-| Filter | CALCULATE, CALCULATETABLE, FILTER, ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, KEEPFILTERS, VALUES, SELECTEDVALUE |
-| Time | TOTALYTD, TOTALMTD, TOTALQTD, SAMEPERIODLASTYEAR, DATEADD, DATESYTD, DATESINPERIOD, PARALLELPERIOD, PREVIOUSMONTH |
-| Logic | IF, SWITCH, AND, OR, NOT, IFERROR, COALESCE |
-| Table | SUMMARIZE, ADDCOLUMNS, SELECTCOLUMNS, UNION, INTERSECT, EXCEPT, TOPN, GENERATE |
-| Relationship | RELATED, RELATEDTABLE, USERELATIONSHIP, CROSSFILTER, TREATAS |
-| Info | ISBLANK, HASONEVALUE, ISINSCOPE, ISFILTERED, USERPRINCIPALNAME |
-| Text | CONCATENATE, CONCATENATEX, FORMAT, LEFT, RIGHT, MID, SEARCH, SUBSTITUTE |
-
-### 15.3 Common Mistakes Interviewers Notice
-
-- Using calculated columns for everything instead of measures.
-- Bi-directional relationships by default.
-- No Date table / using Auto date/time.
-- Using `/` instead of `DIVIDE`.
-- Loading unnecessary columns and tables.
-- Putting 20+ visuals on a page.
-- Using Publish to web for internal data.
-- Not testing RLS with "View as".
-
----
-
-## 16. Study Plan and Final Tips
-
-### 16.1 Two-Week Plan
-
-| Day | Topic | Activity |
-|---|---|---|
-| 1 | Fundamentals, architecture, licensing | Read sections 2-3; install Desktop |
-| 2 | Power Query basics | Clean a messy CSV; practice merge/append/unpivot |
-| 3 | M language + query folding | Write 5 M snippets; inspect native queries |
-| 4 | Data modeling | Build a star schema from Adventure Works or similar |
-| 5 | DAX basics | Write 15 core measures |
-| 6 | CALCULATE and filter context | Solve section 13 challenges C1-C5 |
-| 7 | Time intelligence | Build YTD, LY, MoM, rolling 3M |
-| 8 | Visualization & UX | Recreate a dashboard; use bookmarks, drill-through |
-| 9 | Service, workspaces, gateway | Publish, set refresh, build an App |
-| 10 | RLS / OLS | Implement dynamic RLS with a mapping table |
-| 11 | Performance | Use Performance Analyzer and DAX Studio on your model |
-| 12 | Advanced (incremental refresh, composite, Fabric) | Read and summarize each |
-| 13 | Mock interview | Answer sections 12 and 14 out loud |
-| 14 | Review weak spots | Revisit cheat sheet and redo failed challenges |
-
-### 16.2 Free Practice Datasets
-
-- Microsoft **Contoso** and **AdventureWorks** sample datasets
-- Kaggle datasets (retail sales, HR attrition, superstore)
-- Microsoft Learn sample reports and the *Power BI Learning Path* (PL-300)
-
-### 16.3 Certification
-
-**PL-300: Microsoft Power BI Data Analyst** is the standard certification and its skills outline aligns well with this guide (prepare data, model data, visualize and analyze, manage and secure). Check Microsoft Learn for the current exam skills measured.
-
-### 16.4 Interview Day Tips
-
-1. **Clarify before answering** - restate the question and ask about data grain/context for DAX problems.
-2. **Think aloud** - interviewers evaluate your reasoning, not only the final formula.
-3. **Use real examples** from projects you have done.
-4. **Know trade-offs** - Import vs DirectQuery, calculated column vs measure, performance vs flexibility.
-5. **Be honest** about gaps and explain how you would learn or solve them.
-6. **Prepare a project walkthrough** you can explain in 3-5 minutes with business impact numbers.
-7. **Have questions ready** for the interviewer (data maturity, governance, Fabric adoption, team structure).
-
----
-
-*Good luck with your interview! Practice building, not just reading - hands-on experience is what makes these answers sound natural.*
