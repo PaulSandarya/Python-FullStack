@@ -1,4 +1,4 @@
-# Data Analyst Interview Guide: Behavioural and Technical Rounds
+# Behavioural and Technical Rounds
 
 ---
 
@@ -416,29 +416,5 @@ Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Date[Date]))
 - [ ] DAX basics
 - [ ] Star schema
 
-**Soft skills**
-- [ ] 5 to 6 STAR stories ready
-- [ ] Questions to ask the interviewer
-- [ ] Company and domain research done
 
----
 
-## 13. Questions to Ask the Interviewer
-
-- What does the data stack look like (warehouse, BI tools)?
-- How do analysts work with business stakeholders day to day?
-- What are the biggest data challenges the team is facing?
-- How is success measured for this role in the first 6 months?
-- What learning and growth opportunities does the team offer?
-
----
-
-## 14. Final Tips
-
-- Think aloud during technical questions; interviewers value your reasoning.
-- If stuck, clarify assumptions and start with a simple solution, then improve.
-- Practise on platforms such as LeetCode (SQL), HackerRank, StrataScratch and DataLemur.
-- Build 2 to 3 portfolio projects (dashboard, SQL analysis, Python EDA) and be ready to explain each end to end.
-- Stay calm, be honest about what you do not know, and show willingness to learn.
-
-**Good luck with your interviews!**
