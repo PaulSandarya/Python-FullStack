@@ -1,39 +1,12 @@
 # Generative AI Guide with Interview Questions and Answers
 
-*A practical introduction to Generative AI, large language models, prompting, RAG and agents, followed by interview questions with model answers.*
 
-## 1. What is Generative AI?
+##  What is Generative AI?
 
 Generative AI (GenAI) refers to models that create new content (text, code, images, audio, video) by learning patterns from large amounts of training data. Traditional machine learning mostly *predicts or classifies* (spam or not spam); generative models *produce* (write the email).
 
-**Common applications**
 
-- Chat assistants and customer support
-- Code generation, review and test generation
-- Summarisation, translation and content drafting
-- Search and question answering over company documents
-- Image, audio and video generation
-- Data extraction from documents
-- Test automation and QA assistance
-
-## 2. Key Terminology
-
-| Term | Meaning |
-|---|---|
-| LLM | Large Language Model: a neural network trained on huge text corpora to predict the next token |
-| Token | A chunk of text (word or word piece) the model reads and writes |
-| Context window | Maximum number of tokens the model can consider at once (prompt plus response) |
-| Prompt | The input instruction and context given to the model |
-| Embedding | A numeric vector that represents the meaning of text, images or other data |
-| Vector database | Storage optimised for similarity search over embeddings |
-| Inference | Running a trained model to get outputs |
-| Fine-tuning | Further training a model on specific data |
-| Hallucination | Confident but incorrect or invented output |
-| Temperature | Setting that controls randomness of output |
-| RAG | Retrieval-Augmented Generation |
-| Agent | An LLM-driven system that plans and uses tools to complete tasks |
-
-## 3. How LLMs Work (Simplified)
+## How LLMs Work (Simplified)
 
 1. **Tokenisation**: text is split into tokens and converted to numbers.
 2. **Embeddings**: each token becomes a vector.
@@ -47,7 +20,7 @@ Generative AI (GenAI) refers to models that create new content (text, code, imag
 - **Instruction tuning / supervised fine-tuning**: learning to follow instructions from curated examples.
 - **Alignment (such as RLHF or similar methods)**: shaping behaviour to be helpful, honest and safe using human or AI feedback.
 
-## 4. Important Model Concepts
+##  Important Model Concepts
 
 - **Transformer**: the architecture behind modern LLMs, introduced in the paper "Attention Is All You Need".
 - **Self-attention**: lets each token look at all others to build context-aware meaning.
@@ -66,7 +39,7 @@ Generative AI (GenAI) refers to models that create new content (text, code, imag
 | Max tokens | Upper limit on response length |
 | Stop sequences | Strings that end generation |
 
-## 5. Prompt Engineering
+## Prompt Engineering
 
 A prompt is a program written in natural language. Good prompts are clear, specific and structured.
 
@@ -99,7 +72,7 @@ Constraints: Cover positive, negative and boundary cases. Max 12 cases.
 Format: A table with columns ID, Scenario, Steps, Expected Result.
 ```
 
-## 6. Retrieval-Augmented Generation (RAG)
+## Retrieval-Augmented Generation (RAG)
 
 LLMs do not know your private data and can be out of date. RAG fixes this by retrieving relevant documents at question time and giving them to the model as context.
 
@@ -123,7 +96,7 @@ LLMs do not know your private data and can be out of date. RAG fixes this by ret
 
 **Common RAG problems**: poor chunking, irrelevant retrieval, missing metadata filters, context stuffed with noise, and the model ignoring the context. Improve with better chunking, hybrid search, re-ranking, query rewriting and evaluation sets.
 
-## 7. Agents and Tool Use
+## Agents and Tool Use
 
 An **agent** is an LLM that can decide which actions to take, call tools (search, databases, APIs, code execution, browsers), observe results and continue until a goal is met.
 
@@ -140,7 +113,7 @@ An **agent** is an LLM that can decide which actions to take, call tools (search
 
 **Safety for agents**: limit permissions, require human approval for risky actions, validate tool inputs, and log everything.
 
-## 8. Fine-Tuning Overview
+## Fine-Tuning Overview
 
 - **Full fine-tuning**: updates all model weights; expensive.
 - **Parameter-efficient fine-tuning (PEFT)**: updates a small number of added parameters. **LoRA** and **QLoRA** are the most common.
@@ -149,43 +122,8 @@ An **agent** is an LLM that can decide which actions to take, call tools (search
 
 A sensible order of attack is **prompting first, then RAG, then fine-tuning**.
 
-## 9. Evaluation and Quality
 
-GenAI output is non-deterministic, so testing needs a different mindset.
-
-- **Build an evaluation set** of representative questions with expected answers or criteria.
-- **Metrics**: accuracy or correctness, faithfulness to sources (groundedness), relevance, completeness, toxicity, latency and cost.
-- **LLM-as-a-judge**: use a model to score outputs against a rubric (validate it against human ratings).
-- **For RAG**: measure retrieval quality (recall@k, precision) separately from answer quality.
-- **Regression testing**: re-run the evaluation set whenever the prompt, model or data changes.
-- **Tools**: Ragas, DeepEval, TruLens, LangSmith, promptfoo.
-- **Human review** remains essential for high-stakes uses.
-
-## 10. Risks, Safety and Responsible Use
-
-| Risk | Mitigation |
-|---|---|
-| Hallucination | Ground answers with RAG, require citations, lower temperature, verify important facts |
-| Prompt injection (malicious instructions hidden in input or documents) | Separate instructions from data, filter inputs, restrict tool permissions, never trust retrieved text as commands |
-| Data leakage and privacy | Mask personal data, use enterprise agreements, control what is sent to the model |
-| Bias and fairness | Test across groups, diversify data, add human oversight |
-| Copyright and licensing | Check data sources and output usage policies |
-| Over-reliance | Keep humans in the loop for decisions that matter |
-| Cost and latency | Cache, use smaller models where possible, limit context size |
-
-## 11. Learning Path
-
-1. Python basics and REST APIs.
-2. Use an LLM API: send prompts, set parameters, parse JSON output.
-3. Prompt engineering practice on real tasks.
-4. Embeddings, a vector database and a small RAG project over your own documents.
-5. Tool calling and a simple agent (with LangChain, LangGraph or plain code).
-6. Evaluation: build a test set and measure your system.
-7. Deployment topics: caching, monitoring, guardrails, cost control.
-
-**Good starter projects**: an FAQ chatbot over company documents, a test-case generator from requirements, a resume or document summariser, an SQL assistant, a log analysis helper.
-
-## 12. Interview Questions and Answers
+## Interview Questions and Answers
 
 **Q1. What is Generative AI and how does it differ from traditional AI?**
 Generative AI creates new content such as text, images or code by learning patterns from data. Traditional or discriminative AI mainly classifies or predicts from inputs, for example fraud detection or price forecasting.
@@ -277,11 +215,3 @@ The system prompt sets persistent behaviour, role and rules for the assistant. T
 **Q30. Explain a GenAI project you would build and how you would deliver it.**
 A strong answer states the problem, data sources, architecture (for example RAG with a vector store and an LLM), evaluation plan, guardrails, deployment approach and how success is measured. Example: an internal policy assistant that ingests HR documents, answers with citations, and is evaluated on a set of 100 real questions.
 
-## 13. Quick Revision Checklist
-
-- Explain how an LLM generates text and what tokens, context window and temperature do.
-- Draw the RAG pipeline from memory and discuss its failure points.
-- Know prompting techniques and when to use each.
-- Understand agents, tool calling and MCP at a conceptual level.
-- Be able to compare prompting, RAG and fine-tuning.
-- Have one small project and an evaluation story ready to discuss.
