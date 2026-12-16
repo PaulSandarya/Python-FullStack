@@ -1,8 +1,4 @@
-# Python Technical Evaluation: 50 Questions with Answers
-
-Covers basics, data structures, functions and OOP, advanced concepts, and practical coding problems.
-
-
+# Python Technical Evaluation
 ---
 
 ## Section 1: Python Basics
