@@ -1,9 +1,4 @@
-# Python Full Stack Developer: 300 Interview Questions & Answers
-
-A comprehensive technical guide covering Python, Web Frameworks (Django, Flask, FastAPI), Frontend (HTML, CSS, JavaScript, React), Databases (SQL & NoSQL), REST/GraphQL APIs, System Design, Security, Testing, and DevOps/Cloud.
-
----
-
+# Python Full Stack Developer: 
 ## Table of Contents
 1. [Core Python & OOP (Questions 1–50)](#1-core-python--oop-questions-150)
 2. [Advanced Python & Concurrency (Questions 51–80)](#2-advanced-python--concurrency-questions-5180)
