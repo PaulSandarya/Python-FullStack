@@ -1,8 +1,5 @@
-# Django Framework: Complete Study Material & Technical Guide
+# Django Framework: 
 
-### Concepts, Example Code, Real-Time Scenarios & Practice Problems with Solutions
-
----
 
 ## Table of Contents
 
@@ -18,10 +15,7 @@
 10. [Middleware & Signals](#10-middleware--signals)
 11. [Django REST Framework (DRF) for APIs](#11-django-rest-framework-drf-for-apis)
 12. [Performance Optimization & Caching](#12-performance-optimization--caching)
-13. [Security Best Practices](#13-security-best-practices)
-14. [Testing in Django](#14-testing-in-django)
-15. [Deployment & Production Checklist](#15-deployment--production-checklist)
-16. [Practice Problems with Complete Solutions](#16-practice-problems-with-complete-solutions)
+13. [Practice Problems with Complete Solutions](#16-practice-problems-with-complete-solutions)
 
 ---
 
@@ -537,67 +531,8 @@ def get_featured_products():
 
 ---
 
-## 13. Security Best Practices
 
-- Keep `DEBUG = False` in production.
-- Never use `|safe` on untrusted user input (prevents XSS).
-- Always keep `CsrfViewMiddleware` enabled and include `{% csrf_token %}` in POST forms.
-- Enable HTTPS security settings in production:
-  ```python
-  SECURE_SSL_REDIRECT = True
-  SESSION_COOKIE_SECURE = True
-  CSRF_COOKIE_SECURE = True
-  SECURE_HSTS_SECONDS = 31536000
-  ```
-
----
-
-## 14. Testing in Django
-
-```python
-# catalog/tests.py
-from decimal import Decimal
-from django.test import TestCase
-from django.urls import reverse
-from .models import Category, Product
-
-class ProductModelAndViewTests(TestCase):
-    def setUp(self):
-        self.category = Category.objects.create(name="Electronics", slug="electronics")
-        self.product = Product.objects.create(
-            category=self.category,
-            name="Mechanical Keyboard",
-            sku="KB-100",
-            price=Decimal("129.99"),
-            stock=15,
-        )
-
-    def test_product_str_and_in_stock(self):
-        self.assertEqual(str(self.product), "Mechanical Keyboard (KB-100)")
-        self.assertTrue(self.product.in_stock)
-
-    def test_product_list_view(self):
-        response = self.client.get(reverse("catalog:product_list"))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Mechanical Keyboard")
-
-    def test_product_detail_404(self):
-        response = self.client.get(reverse("catalog:product_detail", args=[9999]))
-        self.assertEqual(response.status_code, 404)
-```
-
----
-
-## 15. Deployment & Production Checklist
-
-- Serve Django with **Gunicorn** (WSGI) or **Uvicorn** (ASGI) behind **Nginx**.
-- Run `python manage.py collectstatic --noinput` (or use **WhiteNoise**).
-- Run `python manage.py check --deploy` before every release.
-- Run database migrations automatically in CI/CD before restarting app workers.
-
----
-
-## 16. Practice Problems with Complete Solutions
+## 13. Practice Problems with Complete Solutions
 
 ### Problem 1: Blog Post Slug Auto-Generation
 **Task**: Create a `Post` model that automatically generates a unique `slug` from its `title` when saved.
