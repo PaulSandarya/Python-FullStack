@@ -1,6 +1,4 @@
-# Recursion in Python: The Complete Guide
-
-From first principles to backtracking, memoization and interview practice
+# Recursion in Python: 
 
 ## 1. What is recursion?
 
@@ -831,21 +829,4 @@ def grid_paths(m, n):
     return grid_paths(m - 1, n) + grid_paths(m, n - 1)
 ```
 
-## 14. Quick reference
 
-A template to start from:
-
-```python
-def solve(problem):
-    if is_trivial(problem):          # 1. base case
-        return direct_answer(problem)
-    smaller = reduce(problem)        # 2. shrink
-    partial = solve(smaller)         # 3. trust the recursion
-    return combine(problem, partial) # 4. build the answer
-```
-
-- Write the base case first.
-- Make sure every call moves toward it.
-- Return the result of the recursive call when you need it.
-- Memoize when the same inputs repeat.
-- Switch to a loop or an explicit stack when depth can grow large.
