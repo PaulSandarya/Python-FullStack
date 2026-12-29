@@ -15,11 +15,7 @@
 10. [Automated Testing Strategy (Unit, Integration, E2E)](#10-automated-testing-strategy-unit-integration-e2e)
 11. [DevOps, Docker, CI/CD & Production Deployment](#11-devops-docker-cicd--production-deployment)
 12. [Observability, Logging, Metrics & Performance Tuning](#12-observability-logging-metrics--performance-tuning)
-13. [End-to-End Capstone Project: TaskFlow API & UI](#13-end-to-end-capstone-project-taskflow-api--ui)
-14. [Real-World Engineering Problems & Complete Solutions](#14-real-world-engineering-problems--complete-solutions)
-15. [Production Readiness Checklist & Reference Sheet](#15-production-readiness-checklist--reference-sheet)
 
----
 
 ## 1. Modern Python Full-Stack Architecture
 
